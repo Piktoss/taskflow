@@ -30,7 +30,6 @@ public class User {
 
 
     protected User() {
-        // Required by JPA
     }
 
     public User(String username, String email, String passwordHashed, String profilePicturePath) {

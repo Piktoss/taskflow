@@ -1,6 +1,7 @@
 package com.taskflow.backend.user;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -15,7 +16,9 @@ public class UserService {
         return userRepository.findById(id);
     }
 
-
+    public Optional<List<User>> getAllUsers(){
+        return Optional.of(userRepository.findAll());
+    }
 
 
 }
