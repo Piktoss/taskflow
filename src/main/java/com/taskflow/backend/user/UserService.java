@@ -1,4 +1,6 @@
 package com.taskflow.backend.user;
+import com.taskflow.backend.user.dto.UserResponse;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -16,9 +18,15 @@ public class UserService {
         return userRepository.findById(id);
     }
 
+//    @PreAuthorize("hasAnyRole('ADMIN')")
     public Optional<List<User>> getAllUsers(){
         return Optional.of(userRepository.findAll());
     }
 
+//    @PreAuthorize("hasAnyRole('ADMIN', 'USER')")
+    public UserResponse getUser(String email){
+        Optional<User> user = userRepository.findByEmail(email);
+        return new UserResponse(user.get().getId(),user.get().getUsername(),user.get().getProfilePicturePath(),user.get().getCreatedAt());
+    }
 
 }

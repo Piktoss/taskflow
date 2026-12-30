@@ -2,6 +2,7 @@ package com.taskflow.backend.user;
 
 
 import jakarta.persistence.*;
+import org.springframework.security.core.GrantedAuthority;
 
 import java.time.Instant;
 
@@ -22,6 +23,10 @@ public class User {
     @Column(name = "password_hash", nullable = false)
     private String passwordHashed;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "role", nullable = false, length = 20)
+    private UserRole role = UserRole.USER;
+
     @Column(name = "profile_picture_path",length = 255)
     private String profilePicturePath;
 
@@ -32,10 +37,11 @@ public class User {
     protected User() {
     }
 
-    public User(String username, String email, String passwordHashed, String profilePicturePath) {
+    public User(String username, String email, String passwordHashed,UserRole role , String profilePicturePath) {
         this.username = username;
         this.email = email;
         this.passwordHashed = passwordHashed;
+        this.role = role;
         this.profilePicturePath = profilePicturePath;
     }
 
@@ -61,6 +67,10 @@ public class User {
 
     public Instant getCreatedAt() {
         return createdAt;
+    }
+
+    public UserRole getRole() {
+        return role;
     }
 
     public void setUsername(String username) {
